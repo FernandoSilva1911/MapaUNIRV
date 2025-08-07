@@ -1,93 +1,181 @@
-# Dev-Web-2025-2
+# 🚀 Exemplo Completo - React Router DOM
 
+Este projeto é um exemplo educacional completo que demonstra todos os principais conceitos do **React Router DOM** v6, criado especificamente para fins didáticos.
 
+## 📚 Conceitos Demonstrados
 
-## Getting started
+### 1. **Configuração Básica**
+- `BrowserRouter` - Provedor de contexto de roteamento
+- `Routes` - Container para definir rotas
+- `Route` - Definição de rotas individuais
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### 2. **Navegação**
+- `Link` - Navegação declarativa
+- `NavLink` - Links com estado ativo
+- `useNavigate` - Navegação programática
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### 3. **Parâmetros de Rota**
+- `useParams` - Captura parâmetros da URL (ex: `/usuario/:id`)
+- `useSearchParams` - Trabalha com query parameters (ex: `?nome=valor`)
 
-## Add your files
+### 4. **Rotas Aninhadas**
+- `Outlet` - Renderiza componentes filhos
+- Rotas pai e filha
+- Layout compartilhado
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### 5. **Rotas Protegidas**
+- Componente `ProtectedRoute`
+- Verificação de autenticação
+- Redirecionamento condicional
+
+### 6. **Hooks Avançados**
+- `useLocation` - Informações sobre a rota atual
+- `useNavigate` - Navegação com opções avançadas
+
+### 7. **Tratamento de Erros**
+- Página 404 personalizada
+- Rota catch-all (`path="*"`)
+
+## 🗂️ Estrutura do Projeto
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/gabriel.garcia10/dev-web-2025-2.git
-git branch -M main
-git push -uf origin main
+src/
+├── components/
+│   ├── Navbar.jsx          # Barra de navegação com NavLink
+│   ├── Navbar.css          # Estilos da navbar
+│   └── ProtectedRoute.jsx  # Componente para rotas protegidas
+├── pages/
+│   ├── Home.jsx           # Página inicial
+│   ├── Sobre.jsx          # Demonstra useNavigate
+│   ├── Usuario.jsx        # Demonstra useParams e useSearchParams
+│   ├── Produtos.jsx       # Página com rotas aninhadas
+│   ├── Dashboard.jsx      # Página protegida
+│   ├── Login.jsx          # Página de autenticação
+│   ├── NotFound.jsx       # Página 404
+│   ├── Pages.css          # Estilos das páginas
+│   └── categorias/
+│       ├── Eletronicos.jsx # Rota aninhada
+│       ├── Roupas.jsx     # Rota aninhada
+│       └── Livros.jsx     # Rota aninhada
+├── App.jsx                # Configuração principal das rotas
+├── App.css                # Estilos globais
+└── main.jsx              # Ponto de entrada
 ```
 
-## Integrate with your tools
+## 🛣️ Rotas Disponíveis
 
-- [ ] [Set up project integrations](https://gitlab.com/gabriel.garcia10/dev-web-2025-2/-/settings/integrations)
+| Rota | Componente | Descrição |
+|------|------------|-----------|
+| `/` | Home | Página inicial com links para todas as seções |
+| `/sobre` | Sobre | Demonstra navegação programática |
+| `/usuario/:id` | Usuario | Captura parâmetros da URL |
+| `/produtos` | Produtos | Layout para rotas aninhadas |
+| `/produtos/eletronicos` | Eletronicos | Rota aninhada |
+| `/produtos/roupas` | Roupas | Rota aninhada |
+| `/produtos/livros` | Livros | Rota aninhada |
+| `/dashboard` | Dashboard | Rota protegida (requer login) |
+| `/login` | Login | Página de autenticação |
+| `*` | NotFound | Página 404 para rotas não encontradas |
 
-## Collaborate with your team
+## 🔐 Sistema de Autenticação
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+O projeto inclui um sistema de autenticação simulado:
 
-## Test and Deploy
+- **Credenciais de teste:**
+  - Email: `admin@exemplo.com`
+  - Senha: `123456`
 
-Use the built-in continuous integration in GitLab.
+- **Funcionalidades:**
+  - Login/Logout
+  - Proteção de rotas
+  - Redirecionamento após login
+  - Persistência no localStorage
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+## 🎨 Recursos Visuais
 
-***
+- **Design responsivo** - Funciona em desktop e mobile
+- **Navbar interativa** - Links ativos destacados
+- **Animações suaves** - Transições CSS
+- **Feedback visual** - Estados hover e ativo
+- **Tema moderno** - Gradientes e sombras
 
-# Editing this README
+## 🚀 Como Executar
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+1. **Instalar dependências:**
+   ```bash
+   npm install
+   ```
 
-## Suggestions for a good README
+2. **Executar em modo desenvolvimento:**
+   ```bash
+   npm run dev
+   ```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+3. **Abrir no navegador:**
+   - Acesse `http://localhost:5173`
 
-## Name
-Choose a self-explaining name for your project.
+## 📖 Guia de Estudo
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### Para Iniciantes:
+1. Comece explorando a página **Home** (`/`)
+2. Navegue pelas diferentes seções usando os links
+3. Observe como a URL muda sem recarregar a página
+4. Teste o sistema de login/logout
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+### Para Estudo Avançado:
+1. Examine o código em `App.jsx` para entender a configuração das rotas
+2. Veja como `useParams` funciona em `Usuario.jsx`
+3. Estude as rotas aninhadas em `Produtos.jsx` e seus filhos
+4. Analise o `ProtectedRoute.jsx` para entender proteção de rotas
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## 💡 Dicas Importantes
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+### Diferenças entre Link e NavLink:
+- **Link:** Navegação simples
+- **NavLink:** Adiciona classe 'active' automaticamente
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### useNavigate vs Link:
+- **Link:** Para navegação declarativa (JSX)
+- **useNavigate:** Para navegação programática (funções)
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Rotas Aninhadas:
+- Use `<Outlet />` no componente pai
+- Rotas filhas são definidas dentro da rota pai
+- Paths relativos não começam com "/"
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Rotas Protegidas:
+- Verifique autenticação antes de renderizar
+- Use `<Navigate />` para redirecionamentos
+- Salve a localização original para voltar após login
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+## 🔧 Tecnologias Utilizadas
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- **React** 19.1.1
+- **React Router DOM** 6.x
+- **Vite** - Build tool
+- **CSS3** - Estilização
+- **JavaScript ES6+**
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## 📝 Comentários no Código
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Todo o código está **extensivamente comentado** em português para facilitar o aprendizado. Cada conceito importante possui explicações detalhadas sobre:
 
-## License
-For open source projects, say how it is licensed.
+- **O que faz** - Funcionalidade do código
+- **Como funciona** - Explicação técnica
+- **Quando usar** - Casos de uso apropriados
+- **Dicas extras** - Boas práticas e observações
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+## 🎯 Objetivos Educacionais
+
+Este projeto foi criado para:
+
+1. **Demonstrar na prática** todos os conceitos do React Router
+2. **Fornecer exemplos reais** de uso em aplicações
+3. **Servir como referência** para estudos futuros
+4. **Mostrar boas práticas** de organização e estrutura
+5. **Facilitar o aprendizado** com comentários detalhados
+
+---
+
+**Desenvolvido para fins educacionais** 📚  
+*Explore, modifique e aprenda!* 🚀
